@@ -30,7 +30,7 @@
 #define DCI_0               0
 
 // To use DCI module with DMA transfers (both transmit and receive), uncomment
-// #define DCI0_DMA_ENABLE
+#define DCI0_DMA_ENABLE
 
 // SGTL5000 CODEC registers definition -----------------------------------------
 #define CODEC_CHIP_ID                   0x0000

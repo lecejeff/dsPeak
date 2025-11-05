@@ -131,6 +131,7 @@ STRUCT_CODEC *CODEC_sgtl5000 = &CODEC_struct[DCI_0];
 // Access to FLASH struct members
 extern STRUCT_FLASH FLASH_struct[FLASH_QTY];
 STRUCT_SPI *SPI_flash = &SPI_struct[SPI_2];
+STRUCT_SPI *SPI_MKB1 = &SPI_struct[SPI_4];
 
 // Access to BUTTON struct members
 extern STRUCT_BUTTON BUTTON_struct[BTN_QTY];
@@ -161,6 +162,9 @@ STRUCT_BT8XX *eve = &BT8XX_struct[BT8XX_1];
 // Access to Bridgetek EVE struct member
 extern STRUCT_BNO08X BNO08X_struct[BNO08X_QTY];
 STRUCT_BNO08X *BNO_struct = &BNO08X_struct[BNO08X_1];
+
+extern STRUCT_IVIDAC IVIDAC_struct[IVIDAC_QTY];
+STRUCT_IVIDAC *DAC_struct = &IVIDAC_struct[IVIDAC_1];  // IVIDAC 1
 
 void pid_func (void);
 
@@ -256,6 +260,8 @@ uint8_t direction = 0;
 
 int16_t y_error = 0;
 
+uint16_t ividac_code = 0;
+
 int main() 
 {
     dsPeak_init(); 
@@ -281,6 +287,10 @@ int main()
     MOTOR_init(PWM1H_struct, PWM1L_struct, MOTOR_1, 30);
     MOTOR_init(PWM2H_struct, PWM2L_struct, MOTOR_2, 30);    
     
+    
+    // Enable dsPeak MikroBus SPI port on SPI_4
+    SPI_init(SPI_MKB1, SPI_4, SPI_MODE0, PPRE_4_1, SPRE_8_1, 2, 2, 0, 0);     // Max sclk of 9MHz on SPI4 = divide by 8
+    IVIDAC_init(&IVIDAC_struct[0], SPI_MKB1, SPI_4, IVIDAC_ON_MIKROBUS1, IVIDAC_RESOLUTION_14BIT, AD5641_OUTPUT_NORMAL, IVIDAC_OUTPUT_ENABLE);    
     //Physical rotary encoder initialization
     //ENCODER_init(ENC1_struct, ENC_1, 30); 
 
@@ -289,8 +299,8 @@ int main()
        
     // Timers init / start should be the last function calls made before while(1) 
     TIMER_init(TIMER1_struct, TIMER_1, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
-    TIMER_init(TIMER2_struct, TIMER_2, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
-    TIMER_init(TIMER3_struct, TIMER_3, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);   
+    TIMER_init(TIMER2_struct, TIMER_2, TIMER_MODE_16B, TIMER_PRESCALER_256, 100);
+    TIMER_init(TIMER3_struct, TIMER_3, TIMER_MODE_16B, TIMER_PRESCALER_8, 500);   
     TIMER_init(TIMER4_struct, TIMER_4, TIMER_MODE_16B, TIMER_PRESCALER_1, 900000);
     TIMER_init(TIMER5_struct, TIMER_5, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);   
     TIMER_init(TIMER6_struct, TIMER_6, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);   
@@ -388,7 +398,10 @@ int main()
         
         if (TIMER_get_state(TIMER3_struct, TIMER_INT_STATE) == 1)
         {
-            dummy = 1;
+            IVIDAC_set_output_raw(&IVIDAC_struct[0], IVIDAC_ON_MIKROBUS1, AD5641_OUTPUT_NORMAL, ividac_code);
+            if (ividac_code == 0){ividac_code = 0x3FFF;}
+            else
+                ividac_code = 0;
         } 
         
         // Motor debug port

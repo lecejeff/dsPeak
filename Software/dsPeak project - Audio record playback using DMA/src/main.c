@@ -99,7 +99,7 @@ STRUCT_BUTTON *BTN3_struct = &BUTTON_struct[BTN_3];
 STRUCT_BUTTON *BTN4_struct = &BUTTON_struct[BTN_4];
 
 // Access to LED struct members
-extern STRUCT_LED LED_struct[BTN_QTY];
+extern STRUCT_LED LED_struct[LED_QTY];
 STRUCT_LED *LED1_struct = &LED_struct[LED_1];
 STRUCT_LED *LED2_struct = &LED_struct[LED_2];
 STRUCT_LED *LED3_struct = &LED_struct[LED_3];
@@ -169,12 +169,12 @@ int main()
     // CODEC samples are 16bit for each channel, so 32b per stereo sample
     // The flash should save the channel sample one after another
     // 1x page = 256 bytes / (4bytes / sample) = 64 stereo sample / page
-    SPI_flash_init(FLASH_struct, SPI_flash, ((CODEC_BLOCK_TRANSFER * 2) + 4), ((CODEC_BLOCK_TRANSFER * 2) + 4), DMA_CH2, DMA_CH1);     
-    CODEC_init(CODEC_sgtl5000, SPI_codec, SPI_3, SYS_FS_16kHz, CODEC_BLOCK_TRANSFER, CODEC_BLOCK_TRANSFER, DMA_CH3, DMA_CH0);
+    SPI_flash_init(FLASH_struct, SPI_flash, ((CODEC_BLOCK_TRANSFER * 2)+4), ((CODEC_BLOCK_TRANSFER*2)+4), DMA_CH2, DMA_CH1);     
+    CODEC_init(CODEC_sgtl5000, SPI_codec, SPI_3, SYS_FS_24kHz, CODEC_BLOCK_TRANSFER, CODEC_BLOCK_TRANSFER, DMA_CH3, DMA_CH0);
                 
     // Timers init / start should be the last function calls made before while(1) 
-    TIMER_init(TIMER1_struct, TIMER_1, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
-    TIMER_init(TIMER2_struct, TIMER_2, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
+    //TIMER_init(TIMER1_struct, TIMER_1, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
+    //TIMER_init(TIMER2_struct, TIMER_2, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
     TIMER_init(TIMER3_struct, TIMER_3, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);    
     //TIMER_init(TIMER5_struct, TIMER_5, TIMER_MODE_16B, TIMER_PRESCALER_256, 10);
     
@@ -189,8 +189,8 @@ int main()
     ENCODER_init(ENC1_struct, ENC_1, 30); 
     TIMER_init(TIMER4_struct, TIMER_4, TIMER_MODE_16B, TIMER_PRESCALER_256, ENCODER_get_fs(ENC1_struct));
 
-    TIMER_start(TIMER1_struct);
-    TIMER_start(TIMER2_struct);
+    //TIMER_start(TIMER1_struct);
+    //TIMER_start(TIMER2_struct);
     TIMER_start(TIMER3_struct);   
     TIMER_start(TIMER4_struct);
     //TIMER_start(TIMER5_struct);
@@ -317,18 +317,18 @@ int main()
             }
         }  
 //        
-        if (TIMER_get_state(TIMER5_struct, TIMER_INT_STATE) == 1)
-        {
-        } 
+//        if (TIMER_get_state(TIMER5_struct, TIMER_INT_STATE) == 1)
+//        {
+//        } 
         
-        if (TIMER_get_state(TIMER6_struct, TIMER_INT_STATE) == 1)
-        {
-        } 
+//        if (TIMER_get_state(TIMER6_struct, TIMER_INT_STATE) == 1)
+//        {
+//        } 
 //        
 //        
-        if (TIMER_get_state(TIMER7_struct, TIMER_INT_STATE) == 1)
-        {           
-        }
+//        if (TIMER_get_state(TIMER7_struct, TIMER_INT_STATE) == 1)
+//        {           
+//        }
         
         if (TIMER_get_state(TIMER8_struct, TIMER_INT_STATE) == 1)
         {   
@@ -616,9 +616,9 @@ int main()
             }
         } 
                
-        if (TIMER_get_state(TIMER9_struct, TIMER_INT_STATE) == 1)
-        {
-        }      
+//        if (TIMER_get_state(TIMER9_struct, TIMER_INT_STATE) == 1)
+//        {
+//        }      
     }
     return 0;
 }

@@ -250,10 +250,10 @@ int main()
     
     FT8XX_CMD_text(0, 10, 7, 18, 0, "dsPeak bring-up Rev1_00-0B");
     FT8XX_CMD_text(1, 10, 25, 18, 0, "Designed by : Intellitrol");
-    FT8XX_CMD_text(2, 390, 242, 18, 0, "Brightness"); 
+    FT8XX_CMD_text(2, 390, 230, 18, 0, "Brightness"); 
     FT8XX_CMD_text(3, 314, 8, 18, 0, "Keypad input"); 
        
-    FT8XX_CMD_slider(0, 20, 245, 350, 10, 0, 65535, 65535);
+    FT8XX_CMD_slider(0, 20, 230, 350, 20, 0, 65535, 65535);
     FT8XX_set_touch_tag(FT_PRIM_SLIDER, 0, 2);
     
     FT8XX_CMD_keys(0, 13, 65, 234, 31, 27, OPT_FLAT | OPT_CENTERX, "1234567890");
@@ -297,17 +297,11 @@ int main()
     FT8XX_write_dl_long(eve, TAG(st_Keys[3].touch_tag));
     FT8XX_draw_keys(eve, &st_Keys[3]);
     
-    FT8XX_write_dl_long(eve, BEGIN(RECTS));
-    FT8XX_write_dl_long(eve, COLOR_RGB(0, 0, 0));
-    FT8XX_write_dl_long(eve, VERTEX2II(250, 30, 0, 0));
-    FT8XX_write_dl_long(eve, VERTEX2II(460, 230, 0, 0));
-    FT8XX_write_dl_long(eve, END());
-    
     FT8XX_update_screen_dl(eve);         		// Update display list 
 #endif
 
-    MOTOR_init(PWM1H_struct, PWM1L_struct, MOTOR_1, 30);
-    MOTOR_init(PWM2H_struct, PWM2L_struct, MOTOR_2, 30);    
+    //MOTOR_init(PWM1H_struct, PWM1L_struct, MOTOR_1, 30);
+    //MOTOR_init(PWM2H_struct, PWM2L_struct, MOTOR_2, 30);    
     
 //    SPI_init(SPI_4, SPI_MODE0, PPRE_4_1, SPRE_8_1);     // Max sclk of 9MHz on SPI4 = divide by 8
 //#ifdef IVIDAC_RESOLUTION_12BIT
@@ -338,7 +332,7 @@ int main()
     //CODEC_init(CODEC_sgtl5000, SPI_codec, SPI_3, SYS_FS_16kHz, CODEC_BLOCK_TRANSFER, CODEC_BLOCK_TRANSFER, DMA_CH3, DMA_CH0);
     
     // Enable dsPeak native RS-485 port @ 460800bps
-    UART_init(UART_485_struct, UART_1, 460800, 32, 32, DMA_CH12);
+    //UART_init(UART_485_struct, UART_1, 460800, 32, 32, DMA_CH12);
     
 #ifdef RS485_CLICK_UART2
     // Enable RS-485 Click6 RS-485 interface on MikroBus port @ 460800bps
@@ -400,7 +394,7 @@ int main()
     TIMER_init(TIMER5_struct, TIMER_5, TIMER_MODE_16B, TIMER_PRESCALER_256, 5);   
     TIMER_init(TIMER6_struct, TIMER_6, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);   
     TIMER_init(TIMER7_struct, TIMER_7, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);                    // Motor driver refresh timer     
-    //TIMER_init(TIMER8_struct, TIMER_8, TIMER_MODE_16B, TIMER_PRESCALER_256, 60);    // Eve refresh timer 
+    TIMER_init(TIMER8_struct, TIMER_8, TIMER_MODE_16B, TIMER_PRESCALER_256, 60);    // Eve refresh timer 
     //TIMER_init(TIMER9_struct, TIMER_9, TIMER_MODE_16B, TIMER_PRESCALER_256, 30);    
 
     TIMER_start(TIMER1_struct);
@@ -410,40 +404,40 @@ int main()
     TIMER_start(TIMER5_struct);
     TIMER_start(TIMER6_struct);
     TIMER_start(TIMER7_struct);
-    //TIMER_start(TIMER8_struct);
+    TIMER_start(TIMER8_struct);
     //TIMER_start(TIMER9_struct);
     
     while (1)
     {   
-        // Handle UART_1 RX interrupt flag
-        if (UART_rx_done(UART_485_struct) == UART_RX_COMPLETE)
-        {            
-            u485_1_data_flag = 1;
-            dsPeak_led_write(LED1_struct, LOW);
-        } 
-
-        // Handle UART_2 RX interrupt flag
-        if (UART_rx_done(UART_MKB_struct) == UART_RX_COMPLETE)
-        {           
-            u485_2_data_flag = 1; 
-            dsPeak_led_write(LED2_struct, LOW); 
-        }
-        
-        // Handle DCI transfer DMA interrupt
-#ifdef DCI0_DMA_ENABLE
-        if (DCI_get_interrupt_state(CODEC_sgtl5000, DCI_DMA_TX) == DCI_TRANSMIT_COMPLETE)
-        {
-            DCI_tx_flag = 1;
-            CODEC_sgtl5000->DMA_tx_buf_pp ^= 1; 
-        }
-
-        // Handle DCI receive DMA interrupt        
-        if (DCI_get_interrupt_state(CODEC_sgtl5000, DCI_DMA_RX) == DCI_RECEIVE_COMPLETE)
-        {
-            DCI_rx_flag = 1;
-            CODEC_sgtl5000->DMA_rx_buf_pp ^= 1; 
-        }
-#endif
+//        // Handle UART_1 RX interrupt flag
+//        if (UART_rx_done(UART_485_struct) == UART_RX_COMPLETE)
+//        {            
+//            u485_1_data_flag = 1;
+//            dsPeak_led_write(LED1_struct, LOW);
+//        } 
+//
+//        // Handle UART_2 RX interrupt flag
+//        if (UART_rx_done(UART_MKB_struct) == UART_RX_COMPLETE)
+//        {           
+//            u485_2_data_flag = 1; 
+//            dsPeak_led_write(LED2_struct, LOW); 
+//        }
+//        
+//        // Handle DCI transfer DMA interrupt
+//#ifdef DCI0_DMA_ENABLE
+//        if (DCI_get_interrupt_state(CODEC_sgtl5000, DCI_DMA_TX) == DCI_TRANSMIT_COMPLETE)
+//        {
+//            DCI_tx_flag = 1;
+//            CODEC_sgtl5000->DMA_tx_buf_pp ^= 1; 
+//        }
+//
+//        // Handle DCI receive DMA interrupt        
+//        if (DCI_get_interrupt_state(CODEC_sgtl5000, DCI_DMA_RX) == DCI_RECEIVE_COMPLETE)
+//        {
+//            DCI_rx_flag = 1;
+//            CODEC_sgtl5000->DMA_rx_buf_pp ^= 1; 
+//        }
+//#endif
         
 #ifdef RS485_CLICK_UART2             
         if (U2STAbits.TRMT == 1)
@@ -457,23 +451,23 @@ int main()
         // Handle UART_1 TX
         if (TIMER_get_state(TIMER1_struct, TIMER_INT_STATE) == 1)
         {
-            if (u485_1_data_flag == 1)
-            {                              
-                if (UART_putstr_dma(UART_485_struct, "Message sent from native port!\r\n") == 1)
-                {
-                    u485_1_data_flag = 0;
-                    counter_485_native = 0;
-                    dsPeak_led_write(LED1_struct, HIGH);
-                }             
-            }
-            else
-            {
-                if (++counter_485_native > 25)
-                {
-                    counter_485_native = 0;
-                    u485_1_data_flag = 1;   // Auto-retry transmission after 5s
-                }
-            }
+//            if (u485_1_data_flag == 1)
+//            {                              
+//                if (UART_putstr_dma(UART_485_struct, "Message sent from native port!\r\n") == 1)
+//                {
+//                    u485_1_data_flag = 0;
+//                    counter_485_native = 0;
+//                    dsPeak_led_write(LED1_struct, HIGH);
+//                }             
+//            }
+//            else
+//            {
+//                if (++counter_485_native > 25)
+//                {
+//                    counter_485_native = 0;
+//                    u485_1_data_flag = 1;   // Auto-retry transmission after 5s
+//                }
+//            }
         }       
 
         // Handle UART_2 TX
@@ -561,31 +555,31 @@ int main()
         // Motor debug port
         if (TIMER_get_state(TIMER4_struct, TIMER_INT_STATE) == 1)
         {   
-            setpoint_rpm = MOTOR_get_setpoint_rpm(MOTOR_1);
-            actual_rpm = QEI_get_speed_rpm(QEI_1);
-            error_rpm = setpoint_rpm - actual_rpm;
-            motor_debug_buf[0] = 0xAE;
-            motor_debug_buf[1] = 0xAE;
-            motor_debug_buf[2] = ((setpoint_rpm & 0xFF00)>>8);
-            motor_debug_buf[3] = setpoint_rpm&0x00FF;    
-            motor_debug_buf[4] = ((error_rpm & 0xFF00)>>8);
-            motor_debug_buf[5] = error_rpm&0x00FF;    
-            motor_debug_buf[6] = ((actual_rpm & 0xFF00)>>8);
-            motor_debug_buf[7] = actual_rpm&0x00FF; 
-            motor_debug_buf[8] = 0;
-            motor_debug_buf[9] = new_pid_out1;
-            setpoint_rpm = MOTOR_get_setpoint_rpm(MOTOR_2);
-            actual_rpm = QEI_get_speed_rpm(QEI_2);
-            error_rpm = setpoint_rpm - actual_rpm;            
-            motor_debug_buf[10] = ((setpoint_rpm & 0xFF00)>>8);
-            motor_debug_buf[11] = setpoint_rpm&0x00FF;    
-            motor_debug_buf[12] = ((error_rpm & 0xFF00)>>8);
-            motor_debug_buf[13] = error_rpm&0x00FF;    
-            motor_debug_buf[14] = ((actual_rpm & 0xFF00)>>8);
-            motor_debug_buf[15] = actual_rpm&0x00FF; 
-            motor_debug_buf[16] = 0;
-            motor_debug_buf[17] = new_pid_out2;            
-            UART_putbuf_dma(UART_DEBUG_struct, motor_debug_buf, 18);
+//            setpoint_rpm = MOTOR_get_setpoint_rpm(MOTOR_1);
+//            actual_rpm = QEI_get_speed_rpm(QEI_1);
+//            error_rpm = setpoint_rpm - actual_rpm;
+//            motor_debug_buf[0] = 0xAE;
+//            motor_debug_buf[1] = 0xAE;
+//            motor_debug_buf[2] = ((setpoint_rpm & 0xFF00)>>8);
+//            motor_debug_buf[3] = setpoint_rpm&0x00FF;    
+//            motor_debug_buf[4] = ((error_rpm & 0xFF00)>>8);
+//            motor_debug_buf[5] = error_rpm&0x00FF;    
+//            motor_debug_buf[6] = ((actual_rpm & 0xFF00)>>8);
+//            motor_debug_buf[7] = actual_rpm&0x00FF; 
+//            motor_debug_buf[8] = 0;
+//            motor_debug_buf[9] = new_pid_out1;
+//            setpoint_rpm = MOTOR_get_setpoint_rpm(MOTOR_2);
+//            actual_rpm = QEI_get_speed_rpm(QEI_2);
+//            error_rpm = setpoint_rpm - actual_rpm;            
+//            motor_debug_buf[10] = ((setpoint_rpm & 0xFF00)>>8);
+//            motor_debug_buf[11] = setpoint_rpm&0x00FF;    
+//            motor_debug_buf[12] = ((error_rpm & 0xFF00)>>8);
+//            motor_debug_buf[13] = error_rpm&0x00FF;    
+//            motor_debug_buf[14] = ((actual_rpm & 0xFF00)>>8);
+//            motor_debug_buf[15] = actual_rpm&0x00FF; 
+//            motor_debug_buf[16] = 0;
+//            motor_debug_buf[17] = new_pid_out2;            
+//            UART_putbuf_dma(UART_DEBUG_struct, motor_debug_buf, 18);
         }  
 //        
         if (TIMER_get_state(TIMER5_struct, TIMER_INT_STATE) == 1)
@@ -603,17 +597,17 @@ int main()
         // QEI velocity refresh rate
         if (TIMER_get_state(TIMER6_struct, TIMER_INT_STATE) == 1)
         {           
-            QEI_calculate_velocity(QEI_2);  
-            new_pid_out2 = MOTOR_drive_pid(MOTOR_2);
-            MOTOR_drive_perc(MOTOR_2, MOTOR_get_direction(MOTOR_2), new_pid_out2);
+//            QEI_calculate_velocity(QEI_2);  
+//            new_pid_out2 = MOTOR_drive_pid(MOTOR_2);
+            //MOTOR_drive_perc(MOTOR_2, MOTOR_get_direction(MOTOR_2), new_pid_out2);
         }        
         
         // QEI velocity refresh rate
         if (TIMER_get_state(TIMER7_struct, TIMER_INT_STATE) == 1)
         {           
-            QEI_calculate_velocity(QEI_1);  
-            new_pid_out1 = MOTOR_drive_pid(MOTOR_1);
-            MOTOR_drive_perc(MOTOR_1, MOTOR_get_direction(MOTOR_1), new_pid_out1);
+//            QEI_calculate_velocity(QEI_1);  
+//            new_pid_out1 = MOTOR_drive_pid(MOTOR_1);
+            //MOTOR_drive_perc(MOTOR_1, MOTOR_get_direction(MOTOR_1), new_pid_out1);
         }
 
 #ifdef EVE_SCREEN_ENABLE        
@@ -650,12 +644,6 @@ int main()
             FT8XX_write_dl_long(eve, TAG(st_Keys[3].touch_tag));
             FT8XX_draw_keys(eve, &st_Keys[3]);
 
-            FT8XX_write_dl_long(eve, BEGIN(RECTS));
-            FT8XX_write_dl_long(eve, COLOR_RGB(0, 0, 0));
-            FT8XX_write_dl_long(eve, VERTEX2II(250, 30, 0, 0));
-            FT8XX_write_dl_long(eve, VERTEX2II(460, 230, 0, 0));
-            FT8XX_write_dl_long(eve, END());
-
             FT8XX_update_screen_dl(eve);         		// Update display list 
                        
             tag = FT8XX_read_touch_tag(eve);         
@@ -667,9 +655,9 @@ int main()
                 {
                     track_upd = ((tracker&0xFFFF0000)>>16);
                     FT8XX_modify_slider(&st_Slider[0], SLIDER_VAL, track_upd);
-                    track_upd = (track_upd >> 9); // Divide by 512 to get a range of 0-128
-                    if (track_upd < 10){track_upd = 10;}
-                    FT8XX_wr8(eve, REG_PWM_DUTY, track_upd);
+                    //track_upd = (track_upd >> 9); // Divide by 512 to get a range of 0-128
+                    //if (track_upd < 10){track_upd = 10;}
+                    //FT8XX_wr8(eve, REG_PWM_DUTY, track_upd);
                 }
                 
                 if (((tag >= 0x41) && (tag <= 0x5A)) || ((tag >= 0x30) && (tag <= 0x39)) )   // On-screen keyboard key pressed 

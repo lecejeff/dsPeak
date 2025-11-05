@@ -1,12 +1,15 @@
 #include "ividac_driver.h"
 
-STRUCT_SPI *IVIDAC_spi;
+STRUCT_IVIDAC IVIDAC_struct[IVIDAC_QTY];
 
-void IVIDAC_init (STRUCT_IVIDAC *ividac, uint8_t port, uint8_t resolution, uint8_t output_type, uint8_t output_enable)
+void IVIDAC_init (STRUCT_IVIDAC *ividac, STRUCT_SPI *spi, uint8_t spi_channel, uint8_t port, uint8_t resolution, uint8_t output_type, uint8_t output_enable)
 {  
     ividac->resolution = resolution;
     ividac->output_type = output_type;
     ividac->output_enable = output_enable;  
+    
+    ividac->spi_ref = spi;
+    ividac->spi_channel = spi_channel;
     
     if (port == IVIDAC_ON_MIKROBUS1)
     {
@@ -69,13 +72,13 @@ void IVIDAC_set_output_raw (STRUCT_IVIDAC *ividac, uint8_t port, uint8_t output_
     
     if (port == IVIDAC_ON_MIKROBUS1)
     {
-        SPI_load_tx_buffer(IVIDAC_spi, dac_write_array, 2);
-        SPI_write(IVIDAC_spi, MIKROBUS1_CS); 
+        SPI_load_tx_buffer(ividac->spi_ref, dac_write_array, 2);
+        SPI_write(ividac->spi_ref, MIKROBUS1_CS); 
     }
     if (port == IVIDAC_ON_MIKROBUS2)
     {
-        SPI_load_tx_buffer(IVIDAC_spi, dac_write_array, 2);
-        SPI_write(IVIDAC_spi, MIKROBUS2_CS); 
+        SPI_load_tx_buffer(ividac->spi_ref, dac_write_array, 2);
+        SPI_write(ividac->spi_ref, MIKROBUS2_CS); 
     }
 }
 

@@ -7,6 +7,10 @@
 //------------------------ IVIDAC resolution selection -----------------------//
 #define IVIDAC_12BIT_AD5621
 #define IVIDAC_14BIT_AD5641
+
+#define IVIDAC_1                0
+#define IVIDAC_2                1
+#define IVIDAC_QTY              2
 //----------------------------------------------------------------------------//
 
 #ifdef IVIDAC_12BIT_AD5621
@@ -47,6 +51,10 @@ typedef struct
     
     uint16_t gain_offset_error;
     
+    // Reference to an SPI structure used to communicate with IVIDAC
+    STRUCT_SPI *spi_ref;
+    uint8_t spi_channel;
+    
     uint8_t resolution;
     uint8_t output_type;
     uint16_t spi_output;
@@ -54,7 +62,7 @@ typedef struct
     uint8_t output_enable;
 }STRUCT_IVIDAC;
 
-void IVIDAC_init (STRUCT_IVIDAC *ividac, uint8_t port, uint8_t resolution, uint8_t output_type, uint8_t output_enable);
+void IVIDAC_init (STRUCT_IVIDAC *ividac, STRUCT_SPI *spi, uint8_t spi_channel, uint8_t port, uint8_t resolution, uint8_t output_type, uint8_t output_enable);
 void IVIDAC_set_output_raw (STRUCT_IVIDAC *ividac, uint8_t port, uint8_t output_type, uint16_t output);   // 
 void IVIDAC_set_output_state (STRUCT_IVIDAC *ividac, uint8_t port, uint8_t value);
 uint8_t IVIDAC_get_output_state (STRUCT_IVIDAC *ividac);

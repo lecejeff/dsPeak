@@ -328,10 +328,10 @@ void CODEC_init (STRUCT_CODEC *codec, STRUCT_SPI *spi, uint8_t spi_channel, uint
     CODEC_set_dac_stereo(codec);
 
     // CODEC default input / output route
-    CODEC_set_audio_path(codec, CODEC_INPUT_LINE, CODEC_OUTPUT_I2S, CODEC_DAP_DISABLE);
+    CODEC_set_audio_path(codec, CODEC_INPUT_MIC, CODEC_OUTPUT_I2S, CODEC_DAP_DISABLE);
     CODEC_set_audio_path(codec, CODEC_INPUT_I2S, CODEC_OUTPUT_HP_ADC, CODEC_DAP_DISABLE);
     
-    CODEC_mic_config(codec, MIC_BIAS_RES_2k, MIC_BIAS_VOLT_3V00, MIC_GAIN_30dB);
+    CODEC_mic_config(codec, MIC_BIAS_RES_2k, MIC_BIAS_VOLT_2V00, MIC_GAIN_0dB);
     CODEC_set_hp_volume(codec, 0x18, 0x18);  
     
     // Enable DCI tx and RX 

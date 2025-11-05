@@ -1,13 +1,6 @@
 {
 	"Gate Swap" : [],
-	"Ref Des" : [
-		{
-			"Name" : "R172",
-			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):p2@\\dspeak-v1_00-0b\\.\\mcu i\/os\\(sch_1):ins1175093@discrete.\\resistor.normal\\(chips)",
-			"Logical" : "R172",
-			"Physical" : "R?"
-		}
-	],
+	"Ref Des" : [],
 	"Pin Swap" : [],
 	"Component Property" : [],
 	"Net Property" : [
@@ -35,6 +28,44 @@
 	],
 	"Pin Property" : [],
 	"Component" : [],
-	"Net" : [],
-	"Connection" : []
+	"Net" : [
+		{
+			"Name" : "CODEC_ENABLE",
+			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):codec_enable",
+			"Logical" : null,
+			"Physical" : "CODEC_ENABLE"
+		},
+		{
+			"Name" : "CODEC_1V8_EN",
+			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):codec_1v8_en",
+			"Logical" : "CODEC_1V8_EN",
+			"Physical" : null
+		},
+		{
+			"Name" : "CODEC_1V8_EN_P31",
+			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):codec_1v8_en_p31",
+			"Logical" : "CODEC_1V8_EN_P31",
+			"Physical" : null
+		}
+	],
+	"Connection" : [
+		{
+			"Name" : "U39.3",
+			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):p31@\\dspeak-v1_00-0b\\.\\power supply\\(sch_1):ins1020957@\\dspeak-v1_00-0b\\.\\tc107x_0.normal\\(chips):",
+			"Logical" : "CODEC_1V8_EN_P31",
+			"Physical" : "CODEC_ENABLE"
+		},
+		{
+			"Name" : "R172.1",
+			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):p2@\\dspeak-v1_00-0b\\.\\mcu i\/os\\(sch_1):ins1175093@discrete.\\resistor.normal\\(chips):\\1\\",
+			"Logical" : "CODEC_1V8_EN",
+			"Physical" : "CODEC_ENABLE"
+		},
+		{
+			"Name" : "U18.29",
+			"C_PATH" : "@\\dspeak-v1_00-0b\\.\\top schematic\\(sch_1):p2@\\dspeak-v1_00-0b\\.\\mcu i\/os\\(sch_1):ins838328@\\dspeak-v1_00-0b\\.\\dspic33ep512mu814_0k.normal\\(chips):RK1",
+			"Logical" : "CODEC_1V8_EN",
+			"Physical" : "CODEC_ENABLE"
+		}
+	]
 }
